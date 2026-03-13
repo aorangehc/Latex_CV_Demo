@@ -1,0 +1,138 @@
+% !TEX program = xelatex
+\documentclass[10pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{iftex}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+\ifPDFTeX
+  \PackageError{cv_template}{请使用 XeLaTeX 编译}{请执行: xelatex cv_template.tex}
+\fi
+
+% macOS 优先字体，其他系统自动回退
+\IfFontExistsTF{Songti SC}{
+  \setCJKmainfont[AutoFakeBold=2.2,AutoFakeSlant=0.2]{Songti SC}
+  \setCJKsansfont[AutoFakeBold=2.2,AutoFakeSlant=0.2]{Heiti SC}
+}{
+  \IfFontExistsTF{Hiragino Sans GB}{
+    \setCJKmainfont[AutoFakeBold=2.2,AutoFakeSlant=0.2]{Hiragino Sans GB}
+    \setCJKsansfont[AutoFakeBold=2.2,AutoFakeSlant=0.2]{Hiragino Sans GB}
+  }{
+    \setCJKmainfont{FandolSong-Regular}
+    \setCJKsansfont{FandolHei-Regular}
+  }
+}
+
+\geometry{left=1.15cm,right=1.15cm,top=0.85cm,bottom=0.85cm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setstretch{1.12}
+\setlist[itemize]{leftmargin=1.0em,itemsep=0em,topsep=0.03em,parsep=0pt,partopsep=0pt}
+
+\definecolor{CVText}{HTML}{111111}
+\definecolor{CVMuted}{HTML}{5D6670}
+\definecolor{CVBlue}{HTML}{7CAECC}
+\definecolor{CVBlueDark}{HTML}{3E7394}
+\definecolor{CVLine}{HTML}{242424}
+\color{CVText}
+
+\hypersetup{colorlinks=true,urlcolor=CVBlueDark,linkcolor=CVBlueDark}
+\titleformat{\section}{\large\bfseries\color{CVText}}{}{0em}{}
+\titlespacing*{\section}{0pt}{0.28em}{0.08em}
+
+\newcommand{\cvsection}[1]{%
+  \section*{#1}
+  \vspace{-0.65em}
+  {\color{CVBlue}\rule{\linewidth}{0.8pt}}
+  \vspace{0.05em}
+}
+
+\newcommand{\expentry}[5]{%
+  \textbf{#1}\hfill\textcolor{CVMuted}{#2}\par
+  \textcolor{CVBlueDark}{#3}\hfill\textcolor{CVMuted}{#4}\par
+  \begin{itemize}
+    #5
+  \end{itemize}
+  \vspace{-0.28em}
+}
+
+\newcommand{\projectentry}[5]{%
+  #1\hfill\textcolor{CVMuted}{#2}\hfill\textcolor{CVMuted}{#3}\par
+  \textcolor{CVBlueDark}{#4}\par
+  \begin{itemize}
+    #5
+  \end{itemize}
+  \vspace{-0.28em}
+}
+
+\newcommand{\kw}[1]{\textbf{#1}}
+
+\begin{document}
+
+\begin{minipage}[t]{0.17\linewidth}
+  \vspace{0pt}
+  \vspace{1.15cm}
+  \hspace*{2.5em}{\fontsize{24}{26}\selectfont\bfseries\textcolor{black}{[姓名]}}\par
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.80\linewidth}
+  \vspace{0pt}
+  \cvsection{个人信息}
+  \begin{tabular*}{\linewidth}{@{}p{0.58\linewidth}@{\extracolsep{\fill}}p{0.38\linewidth}@{}}
+    \textcolor{CVMuted}{\textbf{求职方向}：[岗位方向]} &
+    \textcolor{CVMuted}{\textbf{邮箱}：[邮箱地址]} \\
+    {\small\textcolor{CVMuted}{\textbf{手机}：[手机号]}} & \\
+    {\small\textcolor{CVMuted}{\textbf{城市}：[当前城市]}} &
+    {\small\textcolor{CVMuted}{\textbf{求职状态}：[可到岗时间]}} \\
+    {\small\textcolor{CVMuted}{\textbf{GitHub}：[GitHub链接]}} &
+    {\small\textcolor{CVMuted}{\textbf{博客}：[个人主页]}} \\
+  \end{tabular*}
+\end{minipage}
+
+\vspace{0.15em}
+{\color{CVLine}\rule{\linewidth}{1.0pt}}
+
+\cvsection{教育经历}
+\textbf{[学校名称]}（[学历]）\hfill\textcolor{CVMuted}{[起止时间]}\par
+\textcolor{CVMuted}{[专业]，\kw{[成绩/排名/奖项可选]}}\par
+\textbf{[学校名称]}（[学历]）\hfill\textcolor{CVMuted}{[起止时间]}\par
+\textcolor{CVMuted}{[专业]，\kw{[成绩/排名/奖项可选]}}
+
+\cvsection{实习经历}
+\expentry
+  {[公司名称]}
+  {[起止时间]}
+  {[岗位名称]}
+  {}
+  {
+    \item 职责与产出1：使用STAR原则，量化结果
+    \item 职责与产出2：技术方案、性能优化、质量保障等
+    \item 职责与产出3：跨团队协作、业务价值、复盘总结等
+  }
+
+\cvsection{项目经历}
+\projectentry
+  {[项目名称]}
+  {[项目类型]}
+  {[起止时间]}
+  {[技术栈]}
+  {
+    \item 项目背景、目标与个人职责
+    \item 核心设计与实现亮点
+    \item 可量化成果：性能、稳定性、成本、用户指标等
+  }
+
+\cvsection{技术能力}
+\textbf{编程语言：}\textcolor{CVMuted}{[语言列表]}\par
+\textbf{后端/客户端：}\textcolor{CVMuted}{[框架与工程能力]}\par
+\textbf{数据与中间件：}\textcolor{CVMuted}{[数据库、缓存、消息队列等]}\par
+\textbf{工程化：}\textcolor{CVMuted}{[CI/CD、监控、容器化等]}\par
+
+\vspace{0.12em}
+{\color{CVLine}\rule{\linewidth}{0.7pt}}\par
+
+\end{document}
